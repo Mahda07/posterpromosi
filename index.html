@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -25,6 +25,9 @@
             color: white;
             padding: 1rem 0;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
         
         .container {
@@ -69,6 +72,28 @@
         
         nav ul li a:hover {
             color: #FFD700;
+        }
+        
+        /* Cart Icon */
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #FFD700;
+            color: #5D4037;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: bold;
         }
         
         /* Hero Section */
@@ -129,6 +154,15 @@
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
         
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        
+        .btn-whatsapp:hover {
+            background: #128C7E;
+        }
+        
         /* Products Section */
         .products {
             padding: 4rem 0;
@@ -166,6 +200,7 @@
             overflow: hidden;
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
             transition: transform 0.3s;
+            position: relative;
         }
         
         .product-card:hover {
@@ -190,8 +225,164 @@
         
         .product-price {
             font-weight: bold;
-            color: #8B4513;
+            color: #8B4037;
             font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 0.7rem;
+            background: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background: #5D4037;
+        }
+        
+        /* Cart Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 10px;
+            overflow: hidden;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            background: #5D4037;
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .cart-items {
+            margin-bottom: 1.5rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 1rem;
+        }
+        
+        .cart-item-details h4 {
+            margin-bottom: 0.3rem;
+        }
+        
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+        }
+        
+        .quantity-btn {
+            background: #f0f0f0;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .item-quantity {
+            margin: 0 0.5rem;
+            font-weight: bold;
+        }
+        
+        .remove-item {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 0.3rem 0.6rem;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+        
+        .cart-total {
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            padding-top: 1rem;
+            border-top: 2px solid #eee;
+        }
+        
+        /* Checkout Form */
+        .checkout-form {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 5px;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
         }
         
         /* Contact Section */
@@ -235,27 +426,35 @@
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
         
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-        
-        .form-control {
-            width: 100%;
-            padding: 0.8rem;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 1rem;
-        }
-        
         textarea.form-control {
             min-height: 150px;
             resize: vertical;
+        }
+        
+        /* WhatsApp Contact Section */
+        .whatsapp-contact {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .whatsapp-icon {
+            font-size: 3rem;
+            color: #25D366;
+            margin-bottom: 1rem;
+        }
+        
+        .whatsapp-contact h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #5D4037;
+        }
+        
+        .whatsapp-contact p {
+            margin-bottom: 1.5rem;
+            color: #666;
         }
         
         /* Footer */
@@ -310,6 +509,17 @@
             .social-links {
                 margin-top: 1rem;
             }
+            
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .cart-item-controls {
+                margin-top: 0.5rem;
+                width: 100%;
+                justify-content: space-between;
+            }
         }
         
         /* Toast Notification */
@@ -332,6 +542,10 @@
             transform: translateY(0);
             opacity: 1;
         }
+        
+        .toast.error {
+            background: #f44336;
+        }
     </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -349,6 +563,10 @@
                         <li><a href="#home">Beranda</a></li>
                         <li><a href="#products">Produk</a></li>
                         <li><a href="#contact">Kontak</a></li>
+                        <li class="cart-icon" id="cartIcon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </li>
                     </ul>
                 </nav>
             </div>
@@ -387,21 +605,21 @@
                         <i class="fas fa-map-marker-alt"></i>
                         <div>
                             <p><strong>Alamat</strong></p>
-                            <p>Jl. Fashion Muslim No. 123, Jakarta</p>
+                            <p>kp.karang tengah no57</p>
                         </div>
                     </div>
                     <div class="contact-detail">
                         <i class="fas fa-phone"></i>
                         <div>
                             <p><strong>Telepon</strong></p>
-                            <p>(021) 1234-5678</p>
+                            <p>085817164429</p>
                         </div>
                     </div>
                     <div class="contact-detail">
                         <i class="fas fa-envelope"></i>
                         <div>
                             <p><strong>Email</strong></p>
-                            <p>info@tokoabaya.com</p>
+                            <p>mahdafatihablh@gmail.com</p>
                         </div>
                     </div>
                     <div class="contact-detail">
@@ -412,26 +630,28 @@
                         </div>
                     </div>
                 </div>
-                <div class="contact-form">
-                    <h3>Kirim Pesan</h3>
-                    <form id="contactForm">
+                <div class="whatsapp-contact">
+                    <div class="whatsapp-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>Hubungi via WhatsApp</h3>
+                    <p>Untuk pertanyaan, konsultasi, atau pemesanan produk, silakan hubungi kami langsung melalui WhatsApp. Kami siap melayani Anda!</p>
+                    <form id="whatsappForm">
                         <div class="form-group">
-                            <label for="name">Nama Lengkap</label>
-                            <input type="text" id="name" class="form-control" required>
+                            <label for="waName">Nama Lengkap</label>
+                            <input type="text" id="waName" class="form-control" required>
                         </div>
                         <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" class="form-control" required>
+                            <label for="waPhone">Nomor WhatsApp Anda</label>
+                            <input type="tel" id="waPhone" class="form-control" required>
                         </div>
                         <div class="form-group">
-                            <label for="phone">Nomor Telepon</label>
-                            <input type="tel" id="phone" class="form-control" required>
+                            <label for="waMessage">Pesan</label>
+                            <textarea id="waMessage" class="form-control" required placeholder="Halo, saya tertarik dengan produk abaya di toko Anda..."></textarea>
                         </div>
-                        <div class="form-group">
-                            <label for="message">alamat </label>
-                            <textarea id="message" class="form-control" required></textarea>
-                        </div>
-                        <button type="submit" class="btn">kirim pesan</button>
+                        <button type="submit" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Kirim via WhatsApp
+                        </button>
                     </form>
                 </div>
             </div>
@@ -442,7 +662,7 @@
     <footer>
         <div class="container">
             <div class="footer-content">
-                <p>&copy; 2025 Toko Abaya. All Rights Reserved.</p>
+                <p>&copy; 2023 Toko Abaya. All Rights Reserved.</p>
                 <div class="social-links">
                     <a href="#"><i class="fab fa-instagram"></i></a>
                     <a href="#"><i class="fab fa-facebook"></i></a>
@@ -451,6 +671,44 @@
             </div>
         </div>
     </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Keranjang Belanja</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div class="cart-total">
+                    Total: <span id="cartTotal">Rp 0</span>
+                </div>
+                <div class="checkout-form">
+                    <h4>Informasi Pengiriman</h4>
+                    <form id="checkoutForm">
+                        <div class="form-group">
+                            <label for="customerName">Nama Lengkap</label>
+                            <input type="text" id="customerName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">Nomor WhatsApp</label>
+                            <input type="tel" id="customerPhone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerAddress">Alamat Pengiriman</label>
+                            <textarea id="customerAddress" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Checkout via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Toast Notification -->
     <div class="toast" id="toast"></div>
@@ -474,33 +732,43 @@
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
 
+        // Cart functionality
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
         // Sample product data
         const products = [
             {
                 id: 1,
                 name: "Abaya Modern Hitam",
-                price: "Rp 450.000",
-                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                price: 450000,
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "Abaya modern dengan bahan katun premium, nyaman dipakai sehari-hari."
             },
             {
                 id: 2,
                 name: "Abaya Embroidered",
-                price: "Rp 550.000",
-                image: "https://images.unsplash.com/photo-1581044777550-4cfa60707c03?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                price: 550000,
+                image: "https://images.unsplash.com/photo-1581044777550-4cfa60707c03?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "Abaya dengan sulaman elegan, cocok untuk acara formal."
             },
             {
                 id: 3,
                 name: "Abaya Luxurious",
-                price: "Rp 650.000",
-                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                price: 650000,
+                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "Abaya mewah dengan bahan berkualitas tinggi dan desain eksklusif."
             },
             {
                 id: 4,
                 name: "Abaya Simple Elegant",
-                price: "Rp 350.000",
-                image: "https://images.unsplash.com/photo-1583292650895-9c3e0e6d6f8a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                price: 350000,
+                image: "https://images.unsplash.com/photo-1583292650895-9c3e0e6d6f8a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "Abaya sederhana namun elegan, praktis untuk aktivitas sehari-hari."
             }
         ];
+
+        // WhatsApp number for the store
+        const storeWhatsAppNumber = "6281234567890"; // Ganti dengan nomor toko Anda
 
         // Display products
         function displayProducts() {
@@ -514,38 +782,287 @@
                     <img src="${product.image}" alt="${product.name}" class="product-img">
                     <div class="product-info">
                         <h3 class="product-title">${product.name}</h3>
-                        <p class="product-price">${product.price}</p>
+                        <p class="product-description">${product.description}</p>
+                        <p class="product-price">Rp ${product.price.toLocaleString('id-ID')}</p>
+                        <button class="add-to-cart" data-id="${product.id}">
+                            <i class="fas fa-cart-plus"></i> Tambah ke Keranjang
+                        </button>
+                        <button class="btn-whatsapp-inquiry" data-id="${product.id}" style="width:100%; margin-top:10px; background:#25D366; color:white; border:none; padding:0.5rem; border-radius:5px; cursor:pointer;">
+                            <i class="fab fa-whatsapp"></i> Tanya via WhatsApp
+                        </button>
                     </div>
                 `;
                 productsGrid.appendChild(productCard);
             });
+            
+            // Add event listeners to add to cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+            
+            // Add event listeners to WhatsApp inquiry buttons
+            document.querySelectorAll('.btn-whatsapp-inquiry').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    inquiryViaWhatsApp(productId);
+                });
+            });
         }
 
-        // Handle contact form submission
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
+        // Add product to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
             
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const phone = document.getElementById('phone').value;
-            const message = document.getElementById('message').value;
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
             
-            // Save to Firebase
-            db.collection('contacts').add({
-                name: name,
-                email: email,
-                phone: phone,
-                message: message,
+            updateCart();
+            showToast(`${product.name} telah ditambahkan ke keranjang!`);
+        }
+
+        // Remove item from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // Update quantity of item in cart
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        // Update cart UI
+        function updateCart() {
+            // Save cart to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Update cart count
+            const cartCount = document.getElementById('cartCount');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items in modal
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>Keranjang belanja Anda kosong.</p>';
+                cartTotal.textContent = 'Rp 0';
+                return;
+            }
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                        <div class="cart-item-details">
+                            <h4>${item.name}</h4>
+                            <p>Rp ${item.price.toLocaleString('id-ID')}</p>
+                        </div>
+                    </div>
+                    <div class="cart-item-controls">
+                        <button class="quantity-btn" data-id="${item.id}" data-change="-1">-</button>
+                        <span class="item-quantity">${item.quantity}</span>
+                        <button class="quantity-btn" data-id="${item.id}" data-change="1">+</button>
+                        <button class="remove-item" data-id="${item.id}">Hapus</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            cartTotal.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+            
+            // Add event listeners to quantity buttons
+            document.querySelectorAll('.quantity-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const change = parseInt(this.getAttribute('data-change'));
+                    updateQuantity(productId, change);
+                });
+            });
+            
+            // Add event listeners to remove buttons
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    removeFromCart(productId);
+                });
+            });
+        }
+
+        // Checkout via WhatsApp
+        function checkoutViaWhatsApp(customerInfo) {
+            let message = `Halo, saya ingin memesan produk dari Toko Abaya:\n\n`;
+            
+            cart.forEach(item => {
+                message += `- ${item.name} (${item.quantity} x Rp ${item.price.toLocaleString('id-ID')})\n`;
+            });
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `\nTotal: Rp ${total.toLocaleString('id-ID')}\n\n`;
+            message += `Data Pemesan:\n`;
+            message += `Nama: ${customerInfo.name}\n`;
+            message += `No. WhatsApp: ${customerInfo.phone}\n`;
+            message += `Alamat: ${customerInfo.address}\n\n`;
+            message += `Terima kasih!`;
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // WhatsApp API URL
+            const whatsappUrl = `https://wa.me/${storeWhatsAppNumber}?text=${encodedMessage}`;
+            
+            // Open WhatsApp in new tab
+            window.open(whatsappUrl, '_blank');
+            
+            // Save order to Firebase
+            db.collection('orders').add({
+                customer: customerInfo,
+                items: cart,
+                total: total,
                 timestamp: firebase.firestore.FieldValue.serverTimestamp()
             })
             .then(() => {
-                showToast('Pesan berhasil dikirim! Kami akan menghubungi Anda segera.');
-                document.getElementById('contactForm').reset();
+                // Clear cart after successful order
+                cart = [];
+                updateCart();
+                showToast('Pesanan berhasil dikirim via WhatsApp!');
+            })
+            .catch((error) => {
+                console.error('Error saving order: ', error);
+                showToast('Terjadi kesalahan saat menyimpan pesanan.', 'error');
+            });
+        }
+
+        // Inquiry about a product via WhatsApp
+        function inquiryViaWhatsApp(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            let message = `Halo, saya tertarik dengan produk *${product.name}* di Toko Abaya.\n\n`;
+            message += `Harga: Rp ${product.price.toLocaleString('id-ID')}\n`;
+            message += `Deskripsi: ${product.description}\n\n`;
+            message += `Bisa tolong berikan informasi lebih lanjut tentang produk ini?`;
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // WhatsApp API URL
+            const whatsappUrl = `https://wa.me/${storeWhatsAppNumber}?text=${encodedMessage}`;
+            
+            // Open WhatsApp in new tab
+            window.open(whatsappUrl, '_blank');
+            
+            // Save inquiry to Firebase
+            db.collection('inquiries').add({
+                product: product.name,
+                productId: productId,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            })
+            .then(() => {
+                showToast('Pertanyaan berhasil dikirim via WhatsApp!');
+            })
+            .catch((error) => {
+                console.error('Error saving inquiry: ', error);
+            });
+        }
+
+        // Send message via WhatsApp (from contact form)
+        function sendMessageViaWhatsApp(customerInfo) {
+            let message = `Halo Toko Abaya,\n\n`;
+            message += `Saya ${customerInfo.name} ingin bertanya:\n\n`;
+            message += `${customerInfo.message}\n\n`;
+            message += `Silakan hubungi saya di nomor ${customerInfo.phone}. Terima kasih!`;
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // WhatsApp API URL
+            const whatsappUrl = `https://wa.me/${storeWhatsAppNumber}?text=${encodedMessage}`;
+            
+            // Open WhatsApp in new tab
+            window.open(whatsappUrl, '_blank');
+            
+            // Save contact to Firebase
+            db.collection('contacts').add({
+                name: customerInfo.name,
+                phone: customerInfo.phone,
+                message: customerInfo.message,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            })
+            .then(() => {
+                showToast('Pesan berhasil dikirim via WhatsApp!');
             })
             .catch((error) => {
                 console.error('Error adding document: ', error);
                 showToast('Terjadi kesalahan. Silakan coba lagi.', 'error');
             });
+        }
+
+        // Handle WhatsApp contact form submission
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('waName').value;
+            const phone = document.getElementById('waPhone').value;
+            const message = document.getElementById('waMessage').value;
+            
+            const customerInfo = {
+                name: name,
+                phone: phone,
+                message: message
+            };
+            
+            sendMessageViaWhatsApp(customerInfo);
+            document.getElementById('whatsappForm').reset();
+        });
+
+        // Handle checkout form submission
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (cart.length === 0) {
+                showToast('Keranjang belanja Anda kosong.', 'error');
+                return;
+            }
+            
+            const customerInfo = {
+                name: document.getElementById('customerName').value,
+                phone: document.getElementById('customerPhone').value,
+                address: document.getElementById('customerAddress').value
+            };
+            
+            checkoutViaWhatsApp(customerInfo);
+            document.getElementById('checkoutForm').reset();
+            document.getElementById('cartModal').style.display = 'none';
         });
 
         // Show toast notification
@@ -555,9 +1072,9 @@
             toast.className = 'toast';
             
             if (type === 'error') {
-                toast.style.background = '#f44336';
+                toast.classList.add('error');
             } else {
-                toast.style.background = '#4CAF50';
+                toast.classList.remove('error');
             }
             
             setTimeout(() => {
@@ -572,6 +1089,27 @@
         // Initialize the page
         document.addEventListener('DOMContentLoaded', function() {
             displayProducts();
+            updateCart();
+            
+            // Cart modal functionality
+            const cartIcon = document.getElementById('cartIcon');
+            const cartModal = document.getElementById('cartModal');
+            const closeModal = document.getElementById('closeModal');
+            
+            cartIcon.addEventListener('click', function() {
+                cartModal.style.display = 'flex';
+            });
+            
+            closeModal.addEventListener('click', function() {
+                cartModal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target === cartModal) {
+                    cartModal.style.display = 'none';
+                }
+            });
         });
     </script>
 </body>
